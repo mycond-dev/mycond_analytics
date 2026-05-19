@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relatório Semanal Comercial — 11/05 a 17/05 · MyCond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --yellow: #FDC600;
+    --navy: #1B1F36;
+    --navy-2: #2A2F4D;
+    --gray: #9B9A9A;
+    --gray-light: #E5E5E8;
+    --white: #FFFFFF;
+    --bg: #F5F5F7;
+    --success: #1D9E75;
+    --success-bg: #E1F5EE;
+    --danger: #E24B4A;
+    --danger-bg: #FCEBEB;
+    --warning: #BA7517;
+    --warning-bg: #FAEEDA;
+    --info: #185FA5;
+    --info-bg: #E6F1FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .topbar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 32px;
+    border-bottom: 6px solid var(--yellow);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
+  .brand .accent { color: var(--yellow); }
+  .back-link {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .back-link:hover { color: var(--yellow); }
+  main { max-width: 1100px; margin: 32px auto; padding: 0 32px 80px; }
+  .header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  h1 .accent {
+    color: var(--yellow);
+    background: var(--navy);
+    padding: 0 10px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 500;
+  }
+  section { margin-bottom: 40px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .diagnostic {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 24px;
+    border-radius: 12px;
+    border-left: 6px solid var(--yellow);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .diagnostic strong { color: var(--yellow); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .kpi-value.success { color: var(--success); }
+  .kpi-value.danger { color: var(--danger); }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .card-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 100px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .funnel-label { font-size: 14px; font-weight: 600; }
+  .funnel-bar-wrap {
+    height: 24px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .funnel-bar {
+    height: 100%;
+    background: var(--navy);
+    border-radius: 4px;
+    transition: width 0.4s;
+  }
+  .funnel-bar.success { background: var(--success); }
+  .funnel-bar.danger { background: var(--danger); }
+  .funnel-bar.warning { background: var(--yellow); }
+  .funnel-value { font-size: 13px; font-weight: 700; text-align: right; }
+  .matrix-section { margin-top: 24px; }
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .matrix th, .matrix td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .matrix th {
+    background: var(--bg);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .matrix th:first-child, .matrix td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--gray);
+  }
+  .matrix .cell-advance { background: var(--info-bg); color: var(--info); font-weight: 700; }
+  .matrix .cell-win { background: var(--success-bg); color: var(--success); font-weight: 700; }
+  .matrix .cell-loss { background: var(--danger-bg); color: var(--danger); font-weight: 700; }
+  .matrix .cell-stay { background: var(--warning-bg); color: var(--warning); font-weight: 700; }
+  .matrix-legend {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+  .matrix-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .matrix-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .stage-row:last-child { border-bottom: none; }
+  .stage-name { font-weight: 700; font-size: 14px; }
+  .stage-name small { display: block; color: var(--gray); font-weight: 500; font-size: 12px; margin-top: 2px; }
+  .stage-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .pill.advance { background: var(--info-bg); color: var(--info); }
+  .pill.win { background: var(--success-bg); color: var(--success); }
+  .pill.loss { background: var(--danger-bg); color: var(--danger); }
+  .pill.stay { background: var(--warning-bg); color: var(--warning); }
+  table.simple {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.simple th, table.simple td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  table.simple th {
+    color: var(--gray);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  table.simple td.num { text-align: center; font-weight: 700; }
+  .attention-list { list-style: none; padding: 0; }
+  .attention-list li {
+    padding: 12px 16px;
+    border-left: 4px solid var(--yellow);
+    background: var(--bg);
+    margin-bottom: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .meta-progress {
+    margin-bottom: 16px;
+  }
+  .meta-bar-wrap {
+    height: 12px;
+    background: var(--gray-light);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .meta-bar {
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 6px;
+  }
+  .meta-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 500;
+  }
+  .top-deals { list-style: none; padding: 0; counter-reset: deal; }
+  .top-deals li {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 14px;
+    counter-increment: deal;
+    position: relative;
+    padding-left: 48px;
+  }
+  .top-deals li:last-child { border-bottom: none; }
+  .top-deals li::before {
+    content: counter(deal);
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    background: var(--yellow);
+    color: var(--navy);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .top-deals strong { display: block; margin-bottom: 2px; }
+  .top-deals small { color: var(--gray); font-weight: 500; }
+  .insight {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: var(--white);
+    padding: 32px;
+    border-radius: 12px;
+    border-top: 6px solid var(--yellow);
+  }
+  .insight h3 {
+    color: var(--yellow);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+  .insight p { margin-bottom: 12px; font-size: 15px; line-height: 1.7; }
+  .insight strong { color: var(--yellow); }
+  .insight .priority {
+    background: rgba(253, 198, 0, 0.1);
+    padding: 12px 16px;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .insight .priority strong { display: block; margin-bottom: 4px; }
+  .chart-wrap {
+    position: relative;
+    height: 280px;
+    margin-top: 16px;
+  }
+  footer {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 24px 32px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+  }
+  @media (max-width: 700px) {
+    h1 { font-size: 26px; }
+    .funnel-row { grid-template-columns: 100px 1fr 70px; }
+    .stage-row { grid-template-columns: 1fr; }
+    main { padding: 0 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">my<span class="accent">cond</span> · Comercial</div>
+    <a href="../index.html" class="back-link">← Todos os relatórios</a>
+  </div>
+</header>
+
+<main>
+  <div class="header">
+    <div class="header-eyebrow">Relatório semanal comercial</div>
+    <h1><span class="accent">Semana 11/05</span> a 17/05</h1>
+    <p class="header-sub">Gerado em 18/05/2026 às 08:00 · Fonte: Pipedrive + MeetRox · Período: seg 00:00 → dom 23:59</p>
+  </div>
+
+  <section>
+    <div class="diagnostic">
+      <strong>Diagnóstico:</strong> Topo de funil cresceu (+23 leads), reuniões mantidas em 17, mas avanço comercial parado. O gargalo financeiro está nos <strong>31 Agendados (R$ 6,3k)</strong> e nos 17 deals em etapa comercial — limpar essa fila é a alavanca da semana.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <h2>Resumo executivo</h2>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">MRR ganho na semana</div>
+        <div class="kpi-value success">R$ 314</div>
+        <div class="kpi-sub">+R$ 194 vs. semana anterior</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">MRR mês / meta</div>
+        <div class="kpi-value">R$ 434 <small style="font-size:14px;color:var(--gray);font-weight:500;">/ R$ 6k</small></div>
+        <div class="kpi-sub">7% da meta · faltam 14 dias úteis</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pipeline comercial aberto</div>
+        <div class="kpi-value">R$ 6.760</div>
+        <div class="kpi-sub">17 deals em Op/Fech/Teste</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Reuniões realizadas</div>
+        <div class="kpi-value">17 <small style="font-size:14px;color:var(--gray);font-weight:500;">/ 23</small></div>
+        <div class="kpi-sub">74% de comparecimento</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <h2>Cohort — Leads que entraram esta semana</h2>
+    </div>
+    <p class="section-sub">183 leads criados entre 11/05 e 17/05. Como cada um caminhou até agora.</p>
+    <div class="card">
+      <div class="card-title">Funil do cohort</div>
+      <div class="funnel-row">
+        <div class="funnel-label">Entraram</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width: 100%; background: var(--navy);"></div></div>
+        <div class="funnel-value">183 · 100%</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-label">Contactados+</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width: 45.9%; background: var(--info);"></div></div>
+        <div class="funnel-value">84 · 45,9%</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-label">Agendados+</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width: 14.8%; background: var(--info);"></div></div>
+        <div class="funnel-value">27 · 14,8%</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-label">Oportunidade+</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar" style="width: 3.3%; background: var(--info);"></div></div>
+        <div class="funnel-value">6 · 3,3%</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-label">Ganhos</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar success" style="width: 0%;"></div></div>
+        <div class="funnel-value">0 · 0%</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-label">Perdidos</div>
+        <div class="funnel-bar-wrap"><div class="funnel-bar danger" style="width: 9.3%;"></div></div>
+        <div class="funnel-value">17 · 9,3%</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <h2>Movimentação — O que se mexeu esta semana</h2>
+    </div>
+    <p class="section-sub">Independente de quando entraram — todo deal que mudou de etapa, foi ganho ou perdido entre 11/05 e 17/05.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Deals com movimentação</div>
+        <div class="kpi-value">142</div>
+        <div class="kpi-sub">de 352 abertos = 40%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avançaram</div>
+        <div class="kpi-value success">42 ↑</div>
+        <div class="kpi-sub">novos passos no funil</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Perdidos</div>
+        <div class="kpi-value danger">99 ✕</div>
+        <div class="kpi-sub">+13 vs. semana anterior</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ganhos</div>
+        <div class="kpi-value success">1 ✓</div>
+        <div class="kpi-sub">R$ 314 de MRR</div>
+      </div>
+    </div>
+
+    <div class="card matrix-section">
+      <div class="card-title">Matriz De → Para na semana</div>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>De ↓ / Para →</th>
+            <th>Contactado</th>
+            <th>Agendado</th>
+            <th>Oportunidade</th>
+            <th>Fechamento</th>
+            <th>Ganho</th>
+            <th>Perda</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Novo Lead</td>
+            <td class="cell-advance">84</td>
+            <td>3</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-loss">42</td>
+          </tr>
+          <tr>
+            <td>Contactado</td>
+            <td>—</td>
+            <td class="cell-advance">22</td>
+            <td>1</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-loss">31</td>
+          </tr>
+          <tr>
+            <td>Agendado</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-advance">5</td>
+            <td>6</td>
+            <td>—</td>
+            <td class="cell-loss">14</td>
+          </tr>
+          <tr>
+            <td>Oportunidade</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-advance">3</td>
+            <td class="cell-win">1</td>
+            <td class="cell-loss">8</td>
+          </tr>
+          <tr>
+            <td>Fechamento</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="cell-win">0</td>
+            <td class="cell-loss">4</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="matrix-legend">
+        <span><i style="background:var(--info-bg)"></i> Avanço</span>
+        <span><i style="background:var(--success-bg)"></i> Ganho</span>
+        <span><i style="background:var(--danger-bg)"></i> Perda</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-title">Movimentação por etapa de origem (efeito da régua)</div>
+      <div class="stage-row">
+        <div class="stage-name">Novo Lead<small>191 no início da semana</small></div>
+        <div class="stage-flow">
+          <span class="pill advance">→ Contactado+ 87</span>
+          <span class="pill loss">Perda 42</span>
+          <span class="pill stay">Ficou 62 (32%)</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">Contactado<small>98 no início da semana</small></div>
+        <div class="stage-flow">
+          <span class="pill advance">→ Agendado+ 23</span>
+          <span class="pill loss">Perda 31</span>
+          <span class="pill stay">Ficou 44 (45%)</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">Agendado<small>31 no início da semana</small></div>
+        <div class="stage-flow">
+          <span class="pill advance">→ Oportunidade+ 11</span>
+          <span class="pill loss">Perda 14</span>
+          <span class="pill stay">Ficou 6 (19%)</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">Oportunidade<small>9 no início da semana</small></div>
+        <div class="stage-flow">
+          <span class="pill advance">→ Fechamento+ 3</span>
+          <span class="pill win">Ganho 1</span>
+          <span class="pill loss">Perda 8</span>
+          <span class="pill stay">Ficou 2 (22%)</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">Fechamento<small>14 no início da semana</small></div>
+        <div class="stage-flow">
+          <span class="pill win">Ganho 0</span>
+          <span class="pill loss">Perda 4</span>
+          <span class="pill stay">Ficou 10 (71%)</span>
+        </div>
+      </div>
+      <p class="section-sub" style="margin-top: 12px; margin-bottom: 0;">% de "Ficou" alto = régua/follow-up não está convertendo aquela etapa.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <h2>Reuniões comerciais</h2>
+    </div>
+    <div class="card">
+      <table class="simple">
+        <thead>
+          <tr>
+            <th>Vendedora</th>
+            <th class="num">Agend.</th>
+            <th class="num">Realiz.</th>
+            <th class="num">No-show / Canc.</th>
+            <th class="num">Avanç. pós-reun.</th>
+            <th class="num">Pipeline (R$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Edi Santos</td>
+            <td class="num">7</td>
+            <td class="num">5</td>
+            <td class="num">1 / 1</td>
+            <td class="num" style="color: var(--danger);">0</td>
+            <td class="num">R$ 0</td>
+          </tr>
+          <tr>
+            <td>Flávia Dutra</td>
+            <td class="num">13</td>
+            <td class="num">10</td>
+            <td class="num">2 / 1</td>
+            <td class="num" style="color: var(--success);">5</td>
+            <td class="num">R$ 2.048</td>
+          </tr>
+          <tr style="background: var(--bg); font-weight: 700;">
+            <td><strong>Total</strong></td>
+            <td class="num">23</td>
+            <td class="num">17 (74%)</td>
+            <td class="num">3 / 2</td>
+            <td class="num">5 (29%)</td>
+            <td class="num">R$ 2.048</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">5</span>
+      <h2>Pontos de atenção</h2>
+    </div>
+    <ul class="attention-list">
+      <li><strong>9 deals em Agendado</strong> sem próxima atividade nos próximos 3 dias — risco de esfriar.</li>
+      <li><strong>Vale dos Cristais</strong> (R$ 2.771) com próximo passo só em 01/06 — muito longe pro tamanho do deal.</li>
+      <li><strong>Expansão E S da Silva</strong> (R$ 900) com follow-up em 17/06 — atrasar tanto pode perder a janela.</li>
+      <li><strong>24% dos abertos</strong> estão com produto "A descobrir" — qualificação ruim, dificulta leitura de campanha.</li>
+      <li><strong>Cobertura MeetRox em 26%</strong> — perdendo dados de discovery em 74% das reuniões.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">6</span>
+      <h2>Fechamento do mês</h2>
+    </div>
+    <div class="card">
+      <div class="meta-progress">
+        <div class="meta-bar-wrap"><div class="meta-bar" style="width: 7%;"></div></div>
+        <div class="meta-info">
+          <span><strong style="color: var(--navy);">R$ 434</strong> de R$ 6.000 (7%)</span>
+          <span>Gap: <strong style="color: var(--danger);">R$ 5.566</strong> · 14 dias úteis</span>
+        </div>
+      </div>
+      <div class="card-title" style="margin-top: 20px;">Top 3 deals prioritários do mês</div>
+      <ol class="top-deals">
+        <li>
+          <strong>Condomínio Vale dos Cristais — R$ 2.771</strong>
+          <small>Edi · próx. passo 01/06 (atenção: muito longe)</small>
+        </li>
+        <li>
+          <strong>Expansão E S da Silva — R$ 900</strong>
+          <small>Edi · próx. passo 17/06 (atenção: muito longe)</small>
+        </li>
+        <li>
+          <strong>Andrea Síndica Profissional — R$ 541</strong>
+          <small>Edi · próx. passo 18/05 — antecipar adesão dos outros condomínios</small>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="insight">
+      <h3>Insight estratégico</h3>
+      <p>Estamos em <strong>7% da meta</strong> com 14 dias úteis até fim do mês. Pipeline aberto em etapa comercial: <strong>R$ 6.760 em 17 deals</strong>.</p>
+      <p>Ciclo médio de venda dos últimos 90 dias: <strong>22 dias</strong>. Conversão Oportunidade → Ganho: <strong>18%</strong>.</p>
+      <p>Estimativa realista de fechamento até fim do mês: <strong>R$ 1.216</strong> — <strong style="color: var(--danger);">insuficiente</strong> pra bater R$ 6k. Pra fechar a meta seria preciso acelerar conversão dos Agendados (R$ 6,3k parados) e tirar pelo menos 4 deals do top do funil esta semana.</p>
+      <div class="priority">
+        <strong>Prioridade #1 da semana</strong>
+        Limpar os 31 Agendados — cada um precisa virar Oportunidade, Perda ou ter próximo passo agendado pros próximos 3 dias.
+      </div>
+      <div class="priority">
+        <strong>Prioridade #2</strong>
+        Antecipar Vale dos Cristais e E S da Silva — juntos somam R$ 3.671 com follow-ups muito longe.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Gerado por myia_ass_vendas · Fonte: Pipedrive + MeetRox · MyCond © 2026</footer>
+</body>
+</html>
